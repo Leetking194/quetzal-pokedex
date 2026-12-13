@@ -7,5 +7,5 @@ assert.equal(species[958].name,'Meowth');assert.equal(species[911].name,'Aerodac
 assert.equal(audit.changed_count,audit.changes.length);assert.equal(audit.changed_count,472);
 for(const change of audit.changes){const s=species[change.id];assert.equal(s.species_id,change.id);assert.equal(s.display_name,change.new);assert.deepEqual(['hp','attack','defense','sp_attack','sp_defense','speed'].map(k=>s[k]),change.base_stats_hp_atk_def_spa_spd_spe);assert.deepEqual([...new Set([s.type1,s.type2])].sort(),change.types);assert.ok(change.reference_form_ids.length>0)}
 const labels=species.filter(s=>s.species_id&&s.hp).map(s=>s.display_name);assert.equal(new Set(labels).size,labels.length);
-assert.match(species[1440].display_name,/\[ROM 1440\]/);assert.match(species[1137].display_name,/\[ROM 1137\]/);assert.match(species[1367].display_name,/\[ROM 1367\]/);
+assert.match(species[1440].display_name,/\[ROM 1440\]/);assert.equal(species[1137].display_name,'Zygarde 10% (Aura Break)');assert.match(species[1367].display_name,/\[ROM 1367\]/);
 console.log('PASS: 472 audited labels, exact stat/type evidence, named regional/Mega examples, preserved raw names, unique display labels and ambiguous subform safeguards.');

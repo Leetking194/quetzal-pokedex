@@ -48,3 +48,10 @@ The comparison uses PokéAPI's CSV form records at commit `5787c890a4d0650e4c624
 Only `display_name` changes. ROM IDs, raw names, stats, typing, ability fields and move data are preserved. Both Pokédex and Trainer Teams consume the same labels.
 
 To reproduce the comparison: `python3 tools/label_forms.py /path/to/reference_csv_cache /path/to/site`. Missing CSVs download from the pinned [PokéAPI reference commit](https://github.com/PokeAPI/pokeapi/tree/5787c890a4d0650e4c624bf1d17e5e7286b4500c/data/v2/csv). Start from the pre-cleanup species file to reproduce this batch's audit; otherwise the script reports incremental changes.
+
+
+## Cosmetic groups and verified ability forms
+
+The catalogue groups 63 Alcremie cream/decoration entries under Alcremie and 20 Vivillon wing-pattern entries under Vivillon. Every grouped record matches across all extracted species fields and the level-up, tutor, egg and evolution tables. All raw records remain in the data. Old cosmetic-form links resolve to the representative entry, and trainer cards use the shared display name while retaining their original species IDs. The additional Alcremie record #1464 is excluded pending form identification.
+
+Zygarde 10% and 50% each have separate Aura Break and Power Construct records. Their labels now identify those distinctions using the ROM's primary ability. `data/form_label_overrides.json` preserves these verified labels when the automatic form matcher runs again. `data/species_groups.json` defines the cosmetic groups; other unresolved or battle forms remain separate.

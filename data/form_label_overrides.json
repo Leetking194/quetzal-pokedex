@@ -1,0 +1,22 @@
+{
+  "718": {
+    "label": "Zygarde 50% (Aura Break)",
+    "expected_ability1": "Aura Break",
+    "evidence": "Distinct ROM species record; six base stats establish percentage form and the extracted primary ability distinguishes Aura Break from Power Construct."
+  },
+  "1137": {
+    "label": "Zygarde 10% (Aura Break)",
+    "expected_ability1": "Aura Break",
+    "evidence": "Distinct ROM species record; six base stats establish percentage form and the extracted primary ability distinguishes Aura Break from Power Construct."
+  },
+  "1138": {
+    "label": "Zygarde 10% (Power Construct)",
+    "expected_ability1": "Power Construct",
+    "evidence": "Distinct ROM species record; six base stats establish percentage form and the extracted primary ability distinguishes Aura Break from Power Construct."
+  },
+  "1139": {
+    "label": "Zygarde 50% (Power Construct)",
+    "expected_ability1": "Power Construct",
+    "evidence": "Distinct ROM species record; six base stats establish percentage form and the extracted primary ability distinguishes Aura Break from Power Construct."
+  }
+}

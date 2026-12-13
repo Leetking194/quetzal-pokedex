@@ -1,5 +1,5 @@
 {
-  "method": "Only display_name changes. ROM names, IDs, typing, all six base stats, abilities and learnsets remain intact. Matches require species identity, exact six base stats and unordered type set. Equal BST alone is insufficient. Cosmetic and other forms sharing a signature remain unresolved. Multiple ROM subforms assigned the same partial identity retain ROM IDs.",
+  "method": "Only display_name changes. ROM names, IDs, typing, all six base stats, abilities and learnsets remain intact. Matches require species identity, exact six base stats and unordered type set. Equal BST alone is insufficient. Cosmetic and other forms sharing a signature remain unresolved. Multiple ROM subforms assigned the same partial identity retain ROM IDs. Zygarde percentage/ability forms are additionally distinguished using the ROM primary ability; see data/form_label_overrides.json.",
   "reference_commit": "5787c890a4d0650e4c624bf1d17e5e7286b4500c",
   "sources": [
     {
@@ -4021,8 +4021,8 @@
     {
       "id": 718,
       "old": "Zygarde [ROM 718]",
-      "new": "50% Zygarde [ROM 718]",
-      "basis": "Exact species-name, six-stat and type-set match; unique form label; multiple ROM subforms share this identity, so ROM ID retained",
+      "new": "Zygarde 50% (Aura Break)",
+      "basis": "Exact species-name, six-stat and type-set match; unique form label; multiple ROM subforms share this identity, so ROM ID retained; ROM primary ability distinguishes the Aura Break/Power Construct entry",
       "reference_form_ids": [
         10221
       ],
@@ -4040,7 +4040,8 @@
       "types": [
         "Dragon",
         "Ground"
-      ]
+      ],
+      "rom_ability1": "Aura Break"
     },
     {
       "id": 719,
@@ -8353,8 +8354,8 @@
     {
       "id": 1137,
       "old": "Zygarde [ROM 1137]",
-      "new": "10% Zygarde [ROM 1137]",
-      "basis": "Exact species-name, six-stat and type-set match; unique form label; multiple ROM subforms share this identity, so ROM ID retained",
+      "new": "Zygarde 10% (Aura Break)",
+      "basis": "Exact species-name, six-stat and type-set match; unique form label; multiple ROM subforms share this identity, so ROM ID retained; ROM primary ability distinguishes the Aura Break/Power Construct entry",
       "reference_form_ids": [
         10220,
         10340
@@ -8374,13 +8375,14 @@
       "types": [
         "Dragon",
         "Ground"
-      ]
+      ],
+      "rom_ability1": "Aura Break"
     },
     {
       "id": 1138,
       "old": "Zygarde [ROM 1138]",
-      "new": "10% Zygarde [ROM 1138]",
-      "basis": "Exact species-name, six-stat and type-set match; unique form label; multiple ROM subforms share this identity, so ROM ID retained",
+      "new": "Zygarde 10% (Power Construct)",
+      "basis": "Exact species-name, six-stat and type-set match; unique form label; multiple ROM subforms share this identity, so ROM ID retained; ROM primary ability distinguishes the Aura Break/Power Construct entry",
       "reference_form_ids": [
         10220,
         10340
@@ -8400,13 +8402,14 @@
       "types": [
         "Dragon",
         "Ground"
-      ]
+      ],
+      "rom_ability1": "Power Construct"
     },
     {
       "id": 1139,
       "old": "Zygarde [ROM 1139]",
-      "new": "50% Zygarde [ROM 1139]",
-      "basis": "Exact species-name, six-stat and type-set match; unique form label; multiple ROM subforms share this identity, so ROM ID retained",
+      "new": "Zygarde 50% (Power Construct)",
+      "basis": "Exact species-name, six-stat and type-set match; unique form label; multiple ROM subforms share this identity, so ROM ID retained; ROM primary ability distinguishes the Aura Break/Power Construct entry",
       "reference_form_ids": [
         10221
       ],
@@ -8424,7 +8427,8 @@
       "types": [
         "Dragon",
         "Ground"
-      ]
+      ],
+      "rom_ability1": "Power Construct"
     },
     {
       "id": 1140,

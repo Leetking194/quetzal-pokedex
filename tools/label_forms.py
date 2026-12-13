@@ -46,6 +46,19 @@ for s in S:
   if label!=old:changes.append({'id':s['species_id'],'old':old,'new':label,'basis':basis})
  elif '[ROM 'in s['display_name']:
   unresolved.append({'id':s['species_id'],'name':s['name'],'candidates':sorted(distinct),'reason':'Ambiguous same-stat/type forms'if distinct else'No exact reference match'})
+# Preserve ROM-verified distinctions that stats and types alone cannot identify.
+override_path=site/'data/form_label_overrides.json'
+if override_path.exists():
+ for raw_id,override in json.loads(override_path.read_text()).items():
+  sid=int(raw_id);record=S[sid]
+  assert record['ability1']==override['expected_ability1'],('Override ability mismatch',sid)
+  old=record['display_name'];record['display_name']=override['label']
+  evidence=next((e for e in resolved if e['rom_species_id']==sid),None)
+  if evidence:evidence['label']=override['label'];evidence['basis']+='; ROM primary ability distinguishes the Aura Break/Power Construct entry'
+  existing=next((c for c in changes if c['id']==sid),None)
+  if existing:existing['new']=override['label']
+  elif old!=override['label']:changes.append({'id':sid,'old':old,'new':override['label'],'basis':override['evidence']})
+
 # A stat/type identity can still contain multiple ROM subforms. Keep IDs in those labels.
 counts=collections.Counter(s['display_name']for s in S if s['species_id']and s['hp'])
 for s in S:
@@ -58,6 +71,7 @@ for s in S:
    if c['id']==s['species_id']:c['new']=s['display_name']
   if not any(c['id']==s['species_id']for c in changes):
    changes.append({'id':s['species_id'],'old':old,'new':s['display_name'],'basis':'Shared stat/type identity; ROM ID retained'})
+changes=[change for change in changes if change['old']!=change['new']]
 byid={e['rom_species_id']:e for e in resolved}
 compact=[]
 for change in changes:
@@ -65,7 +79,8 @@ for change in changes:
  change['basis']=evidence['basis']
  compact.append({**change,'reference_form_ids':sorted(set(x['form_id']for x in evidence['reference_forms'])),'reference_pokemon_ids':sorted(set(x['pokemon_id']for x in evidence['reference_forms'])),'base_stats_hp_atk_def_spa_spd_spe':evidence['base_stats_hp_atk_def_spa_spd_spe'],'types':evidence['types']})
 report={'method':'Only display_name changes. ROM names, IDs, typing, all six base stats, abilities and learnsets remain intact. Matches require species identity, exact six base stats and unordered type set. Equal BST alone is insufficient. Cosmetic and other forms sharing a signature remain unresolved. Multiple ROM subforms assigned the same partial identity retain ROM IDs.','reference_commit':COMMIT,'sources':[{'url':'https://raw.githubusercontent.com/PokeAPI/pokeapi/'+COMMIT+'/data/v2/csv/'+p.name,'sha256':hashlib.sha256(p.read_bytes()).hexdigest()}for p in sorted(r.glob('*.csv'))],'changed_count':len(changes),'changes':compact,'unresolved':[{'id':x['id'],'name':x['name'],'reason':x['reason'],'candidate_count':len(x['candidates']),'candidate_labels':x['candidates']if len(x['candidates'])<=5 else []}for x in unresolved]}
-(site/'data/form_labels.json').write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n')
+if changes or not (site/'data/form_labels.json').exists():
+ (site/'data/form_labels.json').write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n')
 (site/'data/species.json').write_text(json.dumps(S,ensure_ascii=False,separators=(',',':'))+'\n')
 (r/'changes.json').write_text(json.dumps(changes,indent=2))
 print(json.dumps({'changed':len(changes),'matched_records':len(resolved),'unresolved_records':len(unresolved),'unresolved_families':len(set(x['name']for x in unresolved)),'audit_bytes':(site/'data/form_labels.json').stat().st_size},indent=2))
