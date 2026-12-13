@@ -37,3 +37,14 @@ All five party formats are decoded. Explicit moves are distinguished from level-
 Re-extract from your own ROM: `python3 tools/extract_trainers.py /path/to/Alpha9v1.gba data`. The script requires the existing species, moves and level-up JSON files. Gym associations are based on original Emerald script IDs, matched to Quetzal record names and validated ROM battle-command references. Never commit a ROM or save file.
 
 Tests: `npm install`, then `npm test` (Node 22+). Tests cover the original Pokédex, all eight gym groups, alternate teams, difficulty preview, search, deep links, routing and menu state.
+
+
+## Form label cleanup
+
+472 display labels were cleaned using the ROM species identity, **all six base stats** and the unordered type set. A matching BST alone is not accepted. Labels include regional forms, Megas, Primal forms and distinguishable battle forms. Standard base entries also lose unnecessary ROM suffixes where safely identified.
+
+The comparison uses PokéAPI's CSV form records at commit `5787c890a4d0650e4c624bf1d17e5e7286b4500c`. `data/form_labels.json` records every changed label, reference form IDs, source hashes, match basis and unresolved entries. Forms with identical signatures retain ROM IDs; no cosmetic, Gigantamax, gender or transformation state is guessed from ordering. The original national-index base slot is used only when it also matches the default form's stats and typing.
+
+Only `display_name` changes. ROM IDs, raw names, stats, typing, ability fields and move data are preserved. Both Pokédex and Trainer Teams consume the same labels.
+
+To reproduce the comparison: `python3 tools/label_forms.py /path/to/reference_csv_cache /path/to/site`. Missing CSVs download from the pinned [PokéAPI reference commit](https://github.com/PokeAPI/pokeapi/tree/5787c890a4d0650e4c624bf1d17e5e7286b4500c/data/v2/csv). Start from the pre-cleanup species file to reproduce this batch's audit; otherwise the script reports incremental changes.
