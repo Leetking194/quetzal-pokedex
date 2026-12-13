@@ -2,3 +2,4 @@
 *.sav
 *.srm
 __pycache__/
+node_modules/

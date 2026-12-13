@@ -24,3 +24,16 @@ Validated against Mankey's six base stats, all 15 level-up records, all 13 egg m
 Unresolved forms retain ROM IDs. Unknown evolution methods retain codes. Egg inheritance is not inferred. Abilities are ROM defaults, not randomized save data. Badge requirements have not been decoded from executable code; later requirements remain unknown. Move tables include internal unused slots.
 
 No ROM, save files or private run records are included. Unofficial fan reference; Pokémon content belongs to its respective owners.
+
+
+## Pages and trainer teams
+
+The left sidebar switches between the Pokédex (`#pokedex`) and Trainer Teams (`#trainers`). On narrow screens it becomes a Menu button. Links such as `#trainers?gym=1&id=265` can be bookmarked or shared; species links open the corresponding Pokédex entry.
+
+Trainer Teams includes 973 main Hoenn trainer records (2,619 party entries), grouped gym leaders and 57 gym trainers, six-member alternate teams and higher-level variants. Search by trainer, class, ID or Pokémon, or choose All main-table trainers.
+
+All five party formats are decoded. Explicit moves are distinguished from level-up approximations. Stored items, nature, EVs, IV parameters, raw ability/gimmick selectors, AI flags and script references are retained. Difficulty level previews apply the decoded base adjustment and do not simulate Auto scaling. Normal/alternate script branches are verified; the alternate team's Hard-setting label remains provisional. Separate extended trainer banks and generated Frontier parties are outside scope. See `data/trainers.json` metadata for detailed evidence and limitations.
+
+Re-extract from your own ROM: `python3 tools/extract_trainers.py /path/to/Alpha9v1.gba data`. The script requires the existing species, moves and level-up JSON files. Gym associations are based on original Emerald script IDs, matched to Quetzal record names and validated ROM battle-command references. Never commit a ROM or save file.
+
+Tests: `npm install`, then `npm test` (Node 22+). Tests cover the original Pokédex, all eight gym groups, alternate teams, difficulty preview, search, deep links, routing and menu state.

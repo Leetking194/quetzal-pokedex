@@ -1,0 +1,267 @@
+[
+  {
+    "id": "1",
+    "name": "ROXANNE",
+    "location": "Rustboro City",
+    "normal_id": 265,
+    "alternate_id": 961,
+    "rematch_ids": [
+      770,
+      771,
+      772,
+      773
+    ],
+    "trainer_ids": [
+      265,
+      320,
+      321,
+      571
+    ],
+    "association": "Original Emerald gym script trainer IDs matched to Quetzal ROM records; ROM trainer-battle references checked.",
+    "selection_evidence": {
+      "normal_script_refs": [
+        "0x2f9480",
+        "0x2f95ba"
+      ],
+      "alternate_script_refs": [
+        "0x2f9498"
+      ]
+    }
+  },
+  {
+    "id": "2",
+    "name": "BRAWLY",
+    "location": "Dewford Town",
+    "normal_id": 266,
+    "alternate_id": 962,
+    "rematch_ids": [
+      774,
+      775,
+      776,
+      777
+    ],
+    "trainer_ids": [
+      179,
+      266,
+      425,
+      426,
+      572,
+      573,
+      574
+    ],
+    "association": "Original Emerald gym script trainer IDs matched to Quetzal ROM records; ROM trainer-battle references checked.",
+    "selection_evidence": {
+      "normal_script_refs": [
+        "0x2e29cf",
+        "0x2e2b11"
+      ],
+      "alternate_script_refs": [
+        "0x2e29e7"
+      ]
+    }
+  },
+  {
+    "id": "3",
+    "name": "WATTSON",
+    "location": "Mauville City",
+    "normal_id": 267,
+    "alternate_id": 963,
+    "rematch_ids": [
+      778,
+      779,
+      780,
+      781
+    ],
+    "trainer_ids": [
+      191,
+      194,
+      267,
+      323,
+      649,
+      802
+    ],
+    "association": "Original Emerald gym script trainer IDs matched to Quetzal ROM records; ROM trainer-battle references checked.",
+    "selection_evidence": {
+      "normal_script_refs": [
+        "0x2f3e35",
+        "0x2f3f7a"
+      ],
+      "alternate_script_refs": [
+        "0x2f3e4d"
+      ]
+    }
+  },
+  {
+    "id": "4",
+    "name": "FLANNERY",
+    "location": "Lavaridge Town",
+    "normal_id": 268,
+    "alternate_id": 964,
+    "rematch_ids": [
+      782,
+      783,
+      784,
+      785
+    ],
+    "trainer_ids": [
+      201,
+      202,
+      203,
+      204,
+      205,
+      268,
+      501,
+      648,
+      650
+    ],
+    "association": "Original Emerald gym script trainer IDs matched to Quetzal ROM records; ROM trainer-battle references checked.",
+    "selection_evidence": {
+      "normal_script_refs": [
+        "0x2e4a59",
+        "0x2e4b83"
+      ],
+      "alternate_script_refs": [
+        "0x2e4a71"
+      ]
+    }
+  },
+  {
+    "id": "5",
+    "name": "NORMAN",
+    "location": "Petalburg City",
+    "normal_id": 269,
+    "alternate_id": 965,
+    "rematch_ids": [
+      786,
+      787,
+      788,
+      789
+    ],
+    "trainer_ids": [
+      71,
+      72,
+      73,
+      74,
+      89,
+      90,
+      91,
+      269
+    ],
+    "association": "Original Emerald gym script trainer IDs matched to Quetzal ROM records; ROM trainer-battle references checked.",
+    "selection_evidence": {
+      "normal_script_refs": [
+        "0x2eacf8",
+        "0x2ead5b"
+      ],
+      "alternate_script_refs": [
+        "0x2ead10"
+      ]
+    }
+  },
+  {
+    "id": "6",
+    "name": "WINONA",
+    "location": "Fortree City",
+    "normal_id": 270,
+    "alternate_id": 966,
+    "rematch_ids": [
+      790,
+      791,
+      792,
+      793
+    ],
+    "trainer_ids": [
+      270,
+      401,
+      402,
+      404,
+      654,
+      655,
+      803
+    ],
+    "association": "Original Emerald gym script trainer IDs matched to Quetzal ROM records; ROM trainer-battle references checked.",
+    "selection_evidence": {
+      "normal_script_refs": [
+        "0x2fcbe7",
+        "0x2fccfb"
+      ],
+      "alternate_script_refs": [
+        "0x2fcbff"
+      ]
+    }
+  },
+  {
+    "id": "7",
+    "name": "TATE & LIZA",
+    "location": "Mossdeep City",
+    "normal_id": 271,
+    "alternate_id": 967,
+    "rematch_ids": [
+      794,
+      795,
+      796,
+      797
+    ],
+    "trainer_ids": [
+      233,
+      234,
+      235,
+      244,
+      245,
+      246,
+      271,
+      575,
+      582,
+      583,
+      584,
+      585,
+      591
+    ],
+    "association": "Original Emerald gym script trainer IDs matched to Quetzal ROM records; ROM trainer-battle references checked.",
+    "selection_evidence": {
+      "normal_script_refs": [
+        "0x30772f",
+        "0x30786b"
+      ],
+      "alternate_script_refs": [
+        "0x30774b"
+      ]
+    }
+  },
+  {
+    "id": "8",
+    "name": "JUAN",
+    "location": "Sootopolis City",
+    "normal_id": 272,
+    "alternate_id": 968,
+    "rematch_ids": [
+      798,
+      799,
+      800,
+      801
+    ],
+    "trainer_ids": [
+      115,
+      118,
+      128,
+      129,
+      130,
+      131,
+      272,
+      301,
+      502,
+      613,
+      614
+    ],
+    "association": "Original Emerald gym script trainer IDs matched to Quetzal ROM records; ROM trainer-battle references checked.",
+    "selection_evidence": {
+      "normal_script_refs": [
+        "0x30be52",
+        "0x30bf85"
+      ],
+      "alternate_script_refs": [
+        "0x30be6a"
+      ]
+    }
+  }
+]
